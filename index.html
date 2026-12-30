@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Л-1-Р | С Новым годом!</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071629;color:#fff8e9;overflow-x:hidden}
+button{cursor:pointer;font:inherit}
+section{min-height:100vh;position:relative;padding:50px 20px}
+.hero{
+display:flex;align-items:center;justify-content:center;text-align:center;
+background:radial-gradient(circle at 50% 30%,#315879,#102b49 55%,#071629);
+overflow:hidden
+}
+.hero-content{position:relative;z-index:2;max-width:700px}
+h1{font-size:clamp(48px,10vw,90px);margin:20px 0;color:#ffdc91}
+h2{font-size:clamp(27px,5vw,43px)}
+p{line-height:1.7;color:#d4e2eb}
+.tag{letter-spacing:4px;color:#ffdc91;font-weight:bold;font-size:12px}
+.btn{border:0;border-radius:30px;padding:16px 25px;background:#ffdc91;color:#17263a;font-weight:bold;margin-top:20px}
+.tree{position:absolute;bottom:5%;font-size:100px}
+.t1{left:5%}.t2{right:5%}
+.moon{position:absolute;right:17%;top:12%;width:65px;height:65px;background:#fff0c4;border-radius:50%;box-shadow:0 0 50px #fff0c4}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:35px 35px;opacity:.3;animation:snow 12s linear infinite}
+@keyframes snow{to{background-position:0 300px}}
+.fire{position:absolute;color:#ffdc91;font-size:30px;animation:blink 2s infinite alternate}
+.f1{top:25%;left:10%}.f2{top:35%;right:12%}
+@keyframes blink{to{opacity:.2;transform:scale(.7)}}
+
+.delivery{background:linear-gradient(#0b2037,#12334c);text-align:center;overflow:hidden}
+.road{height:200px;max-width:1000px;margin:50px auto 20px;position:relative;border-bottom:5px solid #8799a6}
+.road:after{content:"";position:absolute;bottom:35px;left:0;right:0;border-bottom:3px dashed #fff8e9}
+.truck{position:absolute;bottom:39px;left:3%;width:220px;height:105px;transition:left 3s ease-in-out;z-index:2}
+.truck.go{left:calc(100% - 230px)}
+.cargo{position:absolute;left:0;top:0;width:140px;height:72px;background:#a8323c;border:4px solid #e8c879;border-radius:8px;display:grid;place-items:center;font-size:25px;font-weight:bold}
+.cab{position:absolute;right:0;top:29px;width:78px;height:43px;background:#d9a64e;border:4px solid #f1d38b;border-radius:7px 15px 3px 3px}
+.window{position:absolute;right:7px;top:5px;width:35px;height:22px;background:#9bd0e1;border-radius:4px}
+.wheel{position:absolute;bottom:-12px;width:34px;height:34px;border-radius:50%;background:#17202b;border:7px solid #8997a1}
+.w1{left:22px}.w2{right:20px}
+.arrived{display:none;max-width:1000px;margin:40px auto}
+.arrived.show{display:block;animation:appear 1s}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.shelves{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0}
+.parcel{background:linear-gradient(145deg,#214968,#122c45);border:1px solid #54738b;color:white;padding:18px 8px;border-radius:12px;min-height:90px;transition:.2s}
+.parcel:hover{transform:translateY(-5px);border-color:#ffdc91}
+.parcel span{display:block;font-size:25px;margin-bottom:8px}
+.parcel strong{font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modalbox{background:#183c57;border:1px solid #67849a;border-radius:20px;padding:35px 25px;text-align:center;max-width:430px;width:100%;position:relative}
+.modalbox h2{color:#ffdc91}
+.close{position:absolute;right:15px;top:10px;border:0;background:none;color:white;font-size:28px}
+.end{font-size:clamp(30px,6vw,55px);color:#ffdc91;margin-top:40px}
+@media(max-width:650px){.shelves{grid-template-columns:repeat(2,1fr)}.tree{font-size:65px}.truck{transform:scale(.8);transform-origin:left bottom}.truck.go{left:calc(100% - 180px)}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="home">
+<div class="snow"></div>
+<div class="moon"></div>
+<div class="fire f1">✦ ✧ ✦</div>
+<div class="fire f2">✧ ✦ ✧</div>
+<div class="tree t1">🎄</div>
+<div class="tree t2">🎄</div>
+<div class="hero-content">
+<div class="tag">НОВОГОДНЯЯ ДОСТАВКА · 2027</div>
+<h1>Группа<br>Л-1-Р</h1>
+<p>Пусть новый год привезёт побольше хороших моментов, удачи и приятных сюрпризов!</p>
+<button class="btn" onclick="start()">Перейти к поздравлениям →</button>
+</div>
+</section>
+
+<section class="delivery" id="delivery">
+<div class="tag">СПЕЦИАЛЬНАЯ ДОСТАВКА</div>
+<h2>Новогоднее настроение уже в пути!</h2>
+<p>Логистическая служба Л-1-Р доставляет поздравления точно по адресу.</p>
+
+<div class="road">
+<div class="truck" id="truck">
+<div class="cargo">🎁 Л-1-Р</div>
+<div class="cab"><div class="window"></div></div>
+<div class="wheel w1"></div>
+<div class="wheel w2"></div>
+</div>
+</div>
+
+<div class="arrived" id="arrived">
+<div class="tag">ДОСТАВКА ПРИБЫЛА</div>
+<h2>Найди свою посылку и нажми на неё!</h2>
+<p>В каждой посылке — маленькое поздравление 🎁</p>
+<div class="shelves" id="shelves"></div>
+<div class="end">Увидимся через год! 🎄</div>
+<p>С Новым 2027 годом, Л-1-Р!</p>
+</div>
+</section>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<button class="close" onclick="closeModal()">×</button>
+<div style="font-size:45px">🎁</div>
+<div class="tag">ПОСЫЛКА ДОСТАВЛЕНА</div>
+<h2 id="person"></h2>
+<p id="message"></p>
+<button class="btn" onclick="closeModal()">Спасибо! ✨</button>
+</div>
+</div>
+
+<script>
+const people = [
+["Сорокин","Роман","Пусть новый год принесёт удачу, хорошие новости и побольше поводов собой гордиться!"],
+["Баринова","Арина","Желаем яркого года, вдохновения, верных друзей и исполнения желаний!"],
+["Бурко","Софья","Пусть 2027 год принесёт много улыбок, интересных событий и маленьких чудес!"],
+["Танасогло","Тимур","Желаем уверенно идти к своим целям, ловить удачу и находить время на отдых!"],
+["Мицкевич","Дарья","Пусть каждый месяц нового года радует чем-то хорошим!"],
+["Клемёнкина","Мария","Пусть новый год будет щедрым на впечатления и победы!"],
+["Шляева","Марина","Желаем счастливых моментов, отличного настроения и приятных сюрпризов!"],
+["Хрусталева","Мария","Пусть всё задуманное получается, а каждый день приносит что-нибудь доброе!"],
+["Глубокова","Мария","Желаем здоровья, радости, вдохновения и удачи!"],
+["Зулкайнаров","Ромиш","ДА ЭТО Я 😂 С Новым годом! Пусть 2027 будет удачным, весёлым и запоминающимся!"],
+["Бахтияров","Рамиль","Пусть новый год принесёт крутые возможности и побольше поводов радоваться!"],
+["Бочкарева","Ирина","Желаем душевного тепла, ярких впечатлений и исполнения важных желаний!"],
+["Акчурина","Дарья","Пусть в новом году будет больше поводов улыбаться!"],
+["Борисова","Анастасия","Желаем вдохновения, приятных перемен и исполнения планов!"],
+["Волкова","Алина","Пусть 2027 год будет наполнен радостными событиями и достижениями!"],
+["Панкова","Анна","Желаем лёгкой учёбы, классного отдыха и счастливых моментов!"],
+["Шумилова","Ирина","Пусть новый год подарит энергию, улыбки, удачу и приятные неожиданности!"],
+["Желтикова","Анастасия","Желаем, чтобы всё хорошее приумножалось, а новый год оказался лучше ожиданий!"],
+["Вафаев","Руслан","Пусть впереди ждут интересные дороги, верные решения и большие поводы для радости!"],
+["Тимошенко","Милана","Желаем волшебного настроения, исполнения желаний и прекрасных дней!"],
+["Седенкова","Виктория","Пусть новый год принесёт уверенность, вдохновение и приятные моменты!"],
+["Кириллов","Иван","Желаем удачи во всех начинаниях и побольше классных событий!"],
+["Штефанов","Радион","Пусть 2027 год будет успешным и полным новых возможностей!"],
+["Солякова","Алиса","Пусть новый год будет добрым, светлым и наполненным тем, что делает тебя счастливой. С праздником!"],
+["Волкова","Дарья","Желаем радости, вдохновения, хороших людей рядом и исполнения желаний!"]
+];
+
+const shelves=document.getElementById("shelves");
+
+people.forEach(([surname,name,message])=>{
+  const button=document.createElement("button");
+  button.className="parcel";
+  button.innerHTML=`<span>📦</span><strong>${surname} ${name}</strong>`;
+  button.onclick=()=>{
+    document.getElementById("person").textContent=surname+" "+name;
+    document.getElementById("message").textContent=message;
+    document.getElementById("modal").classList.add("open");
+  };
+  shelves.appendChild(button);
+});
+
+function closeModal(){
+  document.getElementById("modal").classList.remove("open");
+}
+
+function start(){
+  document.getElementById("delivery").scrollIntoView({behavior:"smooth"});
+  const truck=document.getElementById("truck");
+  const arrived=document.getElementById("arrived");
+  truck.classList.remove("go");
+  arrived.classList.remove("show");
+  setTimeout(()=>truck.classList.add("go"),500);
+  setTimeout(()=>{
+    arrived.classList.add("show");
+    arrived.scrollIntoView({behavior:"smooth"});
+  },3700);
+}
+</script>
+</body>
+</html>
